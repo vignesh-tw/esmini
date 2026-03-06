@@ -4,6 +4,10 @@
 #include <vector>
 #include <string>
 
+// Reset the config file counter to allow running multiple scenarios in sequence
+// without hitting the circular dependency limit
+void ResetConfigCounter();
+
 namespace esmini::common
 {
     class ConfigParser

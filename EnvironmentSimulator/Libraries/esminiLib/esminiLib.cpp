@@ -14,6 +14,7 @@
 #include <clocale>
 
 #include "CommonMini.hpp"
+#include "ConfigParser.hpp"
 #include "playerbase.hpp"
 #include "esminiLib.hpp"
 #include "IdealSensor.hpp"
@@ -981,6 +982,11 @@ extern "C"
         resetScenario();
         RegisterParameterDeclarationCallback(nullptr, nullptr);
         txtLogger.Stop();
+    }
+
+    SE_DLL_API void SE_ResetConfigCounter()
+    {
+        ResetConfigCounter();
     }
 
     SE_DLL_API void SE_LogToConsole(bool mode)

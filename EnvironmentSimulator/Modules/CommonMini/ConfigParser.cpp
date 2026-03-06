@@ -18,6 +18,11 @@ namespace fs = std::experimental::filesystem;
 static size_t loadedFilesCount   = 0;
 const size_t  LOADED_FILES_LIMIT = 100;
 
+void ResetConfigCounter()
+{
+    loadedFilesCount = 0;
+}
+
 namespace esmini::common
 {
     ConfigParser::ConfigParser(const std::string&                                applicationName,

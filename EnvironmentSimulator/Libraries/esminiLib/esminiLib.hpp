@@ -618,6 +618,14 @@ extern "C"
     SE_DLL_API void SE_Close();
 
     /**
+            Reset the config file counter to allow running multiple scenarios in sequence.
+            The config parser tracks loaded files to detect circular dependencies, but the counter
+            persists across SE_Close/SE_Init cycles. Call this function to reset the counter when
+            running many scenarios in the same process.
+    */
+    SE_DLL_API void SE_ResetConfigCounter();
+
+    /**
             Enable or disable log to stdout/console
             Deprecated, use SE_SetOption() / SE_UnsetOption() with "disable_stdout" instead
             which also allows for persistant setting
